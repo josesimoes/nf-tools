@@ -65,6 +65,7 @@ jobs:
       echo "##vso[task.setvariable variable=BUILD_NANODU_V1;isOutput=true]false"
       echo "##vso[task.setvariable variable=BUILD_NANODU_V2;isOutput=true]false"
       echo "##vso[task.setvariable variable=BUILD_PROFILER;isOutput=true]false"
+      echo "##vso[task.setvariable variable=BUILD_NANOMIGRATE;isOutput=true]false"
 
       if( ($files.where{$_.Contains('tools/VersionCop')}).Count -gt 0)
       {
@@ -88,6 +89,14 @@ jobs:
           echo "##vso[task.setvariable variable=BUILD_NANODU_V2;isOutput=true]true"
 
           Write-host "Building DependencyUpdater"
+      }
+
+      if( ($files.where{$_ -like 'tools/nanomigrate/*'}).Count -gt 0)
+      {
+          # files at nanomigrate folder
+          echo "##vso[task.setvariable variable=BUILD_NANOMIGRATE;isOutput=true]true"
+
+          Write-host "Building nanomigrate"
       }
 
       if( ($files.where{$_.Contains('tools/Profiler')}).Count -gt 0)
@@ -239,6 +248,128 @@ jobs:
     forceVariable: BUILD_DEPENDENCYUPDATER_V1
 
 ##############
+# nanomigrate, converts .nfproj projects to SDK-style
+- job: Build_Nanomigrate
+  condition: >-
+    or(
+      eq(dependencies.Check_Build_Options.outputs['TargetsToBuild.BUILD_NANOMIGRATE'], true),
+      eq(variables['BUILD_NANOMIGRATE_TOOL'], 'true')
+    )
+  dependsOn:
+    Check_Build_Options
+
+  pool:
+    vmImage: 'windows-2022'
+
+  variables:
+    - group: sign-client-credentials
+    - name: DOTNET_NOLOGO
+      value: true
+
+  steps:
+  
+  - checkout: self
+    persistCredentials: true
+
+  - task: UseDotNet@2
+    displayName: Install .NET 10 SDK
+    inputs:
+      version: '10.x'
+
+  # NuGet.exe on this image can't restore .NET 10 projects
+  - script: dotnet restore nanomigrate.slnx
+    displayName: Restore NuGet packages
+    condition: succeeded()
+    retryCountOnTaskFailure: 5
+    workingDirectory: '$(System.DefaultWorkingDirectory)/tools/nanomigrate'
+
+  - script: dotnet build nanomigrate.slnx -c Release -p:PublicRelease=true --no-restore /t:build,pack
+    displayName: Build NuGet package
+    condition: succeeded()
+    workingDirectory: '$(System.DefaultWorkingDirectory)/tools/nanomigrate'
+
+  - task: DotNetCoreCLI@2
+    condition: succeeded()
+    displayName: 'Running Unit Tests'
+    inputs:
+      command: 'test'
+      projects: |
+        tools/nanomigrate/nanomigrate.Tests/*.csproj
+      arguments: '--configuration Release --collect "XPlat Code coverage"'
+      testRunTitle: 'Unit Tests'
+
+  # First install the tool on the machine, then run it
+  - script: |
+      dotnet tool install -g dotnet-reportgenerator-globaltool
+      reportgenerator -reports:$(Agent.WorkFolder)/**/coverage.cobertura.xml -targetdir:$(Build.SourcesDirectory)/CodeCoverage "-reporttypes:HtmlInline_AzurePipelines;Cobertura"
+    displayName: 'Create code coverage report'
+    condition: always()
+
+  - task: PublishCodeCoverageResults@2
+    displayName: 'Publish code coverage results'
+    inputs:
+      summaryFileLocation: '$(Build.SourcesDirectory)/CodeCoverage/Cobertura.xml'
+    condition: always()
+
+  - task: CopyFiles@2
+    condition: succeeded()
+    displayName: Collecting deployable artifacts
+    inputs:
+      sourceFolder: $(Agent.BuildDirectory)
+      Contents: |
+        **\nanomigrate.*.nupkg
+      TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      flattenFolders: true
+
+  - task: PowerShell@2
+    condition: >-
+      and(
+        succeeded(),
+        eq(variables['StartReleaseCandidate'], false),
+        not(startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+      )
+    displayName: Check deployable artifacts
+    inputs:
+      targetType: 'inline'
+      script: |
+
+        $artifacts = (Get-ChildItem -Path "$env:Build_ArtifactStagingDirectory" -Recurse)
+
+        if ($artifacts.Count -eq 0)
+        {
+            Write-Error "No deployable artifacts found!"
+            Exit 1
+        }
+
+  # PRs from forks don't get the signing secrets, and PRs don't publish
+  - ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+    - template: azure-pipelines-templates/v2/steps/sign-packages.yml
+
+  # publish artifacts (only possible if this is not a PR originated on a fork)
+  - task: PublishPipelineArtifact@1
+    condition: succeeded()
+    displayName: Publish deployables artifacts
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)'
+      artifactName: nanomigrate
+      artifactType: pipeline
+
+  # push NuGet packages to NuGet
+  - task: NuGetCommand@2
+    displayName: Push NuGet packages to NuGet
+    condition: >-
+      and(
+        succeeded(),
+        eq(variables['System.PullRequest.PullRequestId'], '')
+      )
+    continueOnError: true
+    inputs:
+      command: push
+      nuGetFeedType: external
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
+      publishFeedCredentials: 'NuGet-$(System.TeamProject)'
+
+##############
 - job: Build_NanoProfiler
   condition: >-
     or(
@@ -291,13 +422,15 @@ jobs:
   - Build_DependencyUpdater
   - Build_DependencyUpdater_v1
   - Build_NanoProfiler
+  - Build_Nanomigrate
   condition: >-
     or(
       failed('Check_Build_Options'),
       failed('Build_VersionCop'),
       failed('Build_DependencyUpdater'),
       failed('Build_DependencyUpdater_v1'),
-      failed('Build_NanoProfiler')
+      failed('Build_NanoProfiler'),
+      failed('Build_Nanomigrate')
     )
 
   pool:

@@ -21,6 +21,7 @@
 
 | 工具 | 文件夹 | 描述 |
 |------|--------|------|
+| `nanomigrate` | [tools/nanomigrate](tools/nanomigrate) | 将 .NET nanoFramework 解决方案和项目从 `.nfproj` 转换为 SDK 风格项目。 |
 | `nanodu` (Dependency Updater) | [tools/DependencyUpdater](tools/DependencyUpdater) | 更新 .NET nanoFramework 解决方案中的 NuGet 依赖项及相关元数据。 |
 | `nanovc` (VersionCop) | [tools/VersionCop](tools/VersionCop) | 校验包版本一致性，并报告 nanoFramework 构建中的版本不匹配。 |
 | `NanoProfiler` | [tools/Profiler](tools/Profiler) | 用于分析 nanoFramework 目标设备运行时和内存行为的 Windows 分析工具。 |

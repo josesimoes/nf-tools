@@ -1,0 +1,107 @@
+[
+  {
+    "codes": [ "CS0535", "CS0539" ],
+    "contains": [ "ReadOnlySpan<byte>" ],
+    "hint": "The interface now takes `ReadOnlySpan<byte>`. Use it for that parameter too, if the method only reads it."
+  },
+  {
+    "codes": [],
+    "contains": [ "SpanByte" ],
+    "hint": "A place that the tool left alone. Use `Span<byte>`."
+  },
+  {
+    "codes": [ "CS0234" ],
+    "contains": [ "'GC'", "nanoFramework.Runtime.Native" ],
+    "hint": "A place that the tool left alone. Use `System.GC`."
+  },
+  {
+    "codes": [ "CS0411" ],
+    "contains": [ "Throws" ],
+    "hint": "The exception type is in a variable. Use `ThrowsExactly<T>` in each case, or catch the exception and compare its type."
+  },
+  {
+    "codes": [],
+    "contains": [ "'ThrowsException'" ],
+    "hint": "Use `ThrowsExactly<T>`. With a type in a variable, use it in each case, or catch the exception and compare its type."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'DoesNotContains'" ],
+    "hint": "Use `Assert.DoesNotContain`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'NotEmpty'" ],
+    "hint": "Use `Assert.IsNotEmpty`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Empty'" ],
+    "hint": "Use `Assert.IsEmpty`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'IsType'" ],
+    "hint": "Use `Assert.IsExactInstanceOfType`. The value comes first, then the type."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'IsNotType'" ],
+    "hint": "Use `Assert.IsNotExactInstanceOfType`. The value comes first, then the type."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'Equal'" ],
+    "hint": "Use `Assert.AreEqual`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'NotEqual'" ],
+    "hint": "Use `Assert.AreNotEqual`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'True'" ],
+    "hint": "Use `Assert.IsTrue`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'False'" ],
+    "hint": "Use `Assert.IsFalse`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'Null'" ],
+    "hint": "Use `Assert.IsNull`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'NotNull'" ],
+    "hint": "Use `Assert.IsNotNull`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'Same'" ],
+    "hint": "Use `Assert.AreSame`."
+  },
+  {
+    "codes": [ "CS0117" ],
+    "contains": [ "'Assert'", "'NotSame'" ],
+    "hint": "Use `Assert.AreNotSame`."
+  },
+  {
+    "codes": [ "NFSDK0002" ],
+    "contains": [],
+    "hint": "Add the `nanoFramework.ResourceManager` package."
+  },
+  {
+    "codes": [ "NFSDK0003" ],
+    "contains": [],
+    "hint": "Install the .NET 10 SDK, and check `global.json`."
+  },
+  {
+    "codes": [ "NFTEST001" ],
+    "contains": [],
+    "hint": "Remove `AssemblyName` from the test project."
+  }
+]

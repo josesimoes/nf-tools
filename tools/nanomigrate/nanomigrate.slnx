@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="nanomigrate.Core/nanomigrate.Core.csproj" />
+  <Project Path="nanomigrate.Tests/nanomigrate.Tests.csproj" />
+  <Project Path="nanomigrate/nanomigrate.csproj" />
+</Solution>
