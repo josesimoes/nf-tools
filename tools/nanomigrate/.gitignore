@@ -1,0 +1,2 @@
+# source folder, not the NuGet packages folder the root rules ignore
+!nanomigrate.Core/Packages/
