@@ -1,4 +1,4 @@
-# nanomigrate
+﻿# nanomigrate
 
 Converts .NET nanoFramework solutions and projects from the old `.nfproj` format to SDK-style `.csproj` projects that use `nanoFramework.NET.Sdk`.
 
@@ -139,7 +139,3 @@ A report has the details of each entry. Blockers stop the migration.
 dotnet test nanomigrate.slnx
 dotnet pack nanomigrate -c Release
 ```
-
-## Credit
-
-[nf-tools PR 111](https://github.com/nanoframework/nf-tools/pull/111), by danielmeza, came first. These ideas come from it: a core library with no console output, dry run, the solution library, a build at the end, a Markdown report, and `packages.config` as the source of truth. No code is taken from it.
