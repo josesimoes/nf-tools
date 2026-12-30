@@ -27,6 +27,13 @@ public sealed partial class TestProjectRule : IProjectRule
         string? configured = context.Old.Property("RunSettingsFilePath");
         string? path = configured is null ? FindAbove(context) : ResolveConfigured(context, configured);
 
+        // a file from the project template that the project doesn't name
+        if (configured is null && path is null && File.Exists(Path.Combine(context.Old.Folder, "nano.runsettings")))
+        {
+            configured = @"$(MSBuildProjectDirectory)\nano.runsettings";
+            path = Path.Combine(context.Old.Folder, "nano.runsettings");
+        }
+
         if (path is null || !File.Exists(path))
         {
             if (previewSdk)

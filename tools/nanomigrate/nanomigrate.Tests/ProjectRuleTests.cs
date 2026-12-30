@@ -44,6 +44,26 @@ public class ProjectRuleTests
     }
 
     [TestMethod]
+    [DataRow(false, @"$(MSBuildProjectDirectory)\nano.runsettings", "net10.0")]
+    [DataRow(true, null, "net48")]
+    public async Task UnnamedRunSettingsAreUsedWhenThereIsNoOther(bool hasDefault, string? property, string framework)
+    {
+        using TestFolder folder = App(packages: [_core, "nanoFramework.TestFramework/2.1.107"]);
+        const string settings = "<RunSettings><RunConfiguration><TargetFrameworkVersion>net48</TargetFrameworkVersion></RunConfiguration></RunSettings>";
+        folder.Write("App/nano.runsettings", settings);
+
+        if (hasDefault)
+        {
+            folder.Write(".runsettings", settings);
+        }
+
+        (XElement project, _) = await MigrateAsync(folder);
+
+        Assert.AreEqual(property, Property(project, "RunSettingsFilePath"));
+        Assert.Contains($">{framework}<", folder.Read("App/nano.runsettings"));
+    }
+
+    [TestMethod]
     public async Task ProjectIsConverted()
     {
         using TestFolder folder = App("""<Compile Include="Program.cs" />""");

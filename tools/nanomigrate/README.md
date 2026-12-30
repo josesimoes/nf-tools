@@ -46,7 +46,7 @@ nanomigrate --preview          # take preview packages
 - Moves `packages.config` to `PackageReference` items, with package versions in the new assembly format.
 - Moves the values of `AssemblyInfo.cs` to the project.
 - Moves a `.nuspec` into the project when it packs that project only.
-- Converts test projects to `nanoFramework.Test.Sdk` and updates the `.runsettings`.
+- Converts test projects to `nanoFramework.Test.Sdk` and updates the `.runsettings` (or `nano.runsettings`).
 - Replaces old APIs where the new one does the same, such as `SpanByte` with `Span<byte>`.
 - Builds the result.
 - Writes a report of everything it couldn't do, or that you should check.
