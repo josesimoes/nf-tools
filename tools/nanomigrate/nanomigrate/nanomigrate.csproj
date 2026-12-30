@@ -8,11 +8,11 @@
     <RootNamespace>nanoFramework.Tools.NanoMigrate</RootNamespace>
     <AssemblyName>nanomigrate</AssemblyName>
     <PackageId>nanomigrate</PackageId>
-    <Authors>.NET nanoFramework project contributors</Authors>
+    <Authors>nanoFramework</Authors>
     <Company>.NET nanoFramework</Company>
     <Description>.NET tool that converts .NET nanoFramework solutions and projects from the old .nfproj format to SDK-style projects.</Description>
     <Copyright>Copyright (c) .NET Foundation and Contributors</Copyright>
-    <PackageProjectUrl>https://github.com/nanoframework/nf-tools</PackageProjectUrl>
+    <PackageProjectUrl>https://nanoframework.net</PackageProjectUrl>
     <RepositoryUrl>https://github.com/nanoframework/nf-tools</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageIcon>nf-logo.png</PackageIcon>
