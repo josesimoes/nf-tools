@@ -24,7 +24,12 @@ public enum Severity
 /// <summary>
 /// The fixed texts of a report code.
 /// </summary>
-public sealed record ReportCode(string Code, Severity Severity, string Title, string Explanation, string Hint = "");
+public sealed record ReportCode(
+    string Code,
+    Severity Severity,
+    string Title,
+    string Explanation,
+    string Hint = "");
 
 /// <summary>
 /// All the codes of the report.

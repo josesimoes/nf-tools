@@ -194,7 +194,9 @@ public class SolutionTests
         CollectionAssert.DoesNotContain(Codes(plan), "NM0606");
     }
 
-    private static async Task GitAsync(TestFolder folder, params string[] arguments)
+    private static async Task GitAsync(
+        TestFolder folder,
+        params string[] arguments)
     {
         var result = await IO.ProcessRunner.RunAsync("git", folder.Root, arguments);
         Assert.AreEqual(0, result?.ExitCode, result?.Output);

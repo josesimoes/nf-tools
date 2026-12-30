@@ -23,7 +23,10 @@ public sealed class TestFolder : IDisposable
 
     public string this[string relative] => Path.Combine(Root, relative.Replace('/', Path.DirectorySeparatorChar));
 
-    public TestFolder Write(string relative, string content, Encoding? encoding = null)
+    public TestFolder Write(
+        string relative,
+        string content,
+        Encoding? encoding = null)
     {
         string path = this[relative];
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
@@ -97,7 +100,9 @@ public sealed class TestFolder : IDisposable
     }
 
     /// <summary>A .sln with the given projects.</summary>
-    public TestFolder Solution(string relative, params string[] projects)
+    public TestFolder Solution(
+        string relative,
+        params string[] projects)
     {
         var text = new StringBuilder("\r\nMicrosoft Visual Studio Solution File, Format Version 12.00\r\n# Visual Studio Version 17\r\n");
 
@@ -113,7 +118,11 @@ public sealed class TestFolder : IDisposable
     }
 
     /// <summary>Plans the migration of a path, without writing.</summary>
-    public async Task<MigrationPlan> PlanAsync(IPackageSource? source = null, bool preview = false, string path = ".", bool all = false)
+    public async Task<MigrationPlan> PlanAsync(
+        IPackageSource? source = null,
+        bool preview = false,
+        string path = ".",
+        bool all = false)
     {
         var migrator = new Migrator(new PackageResolver(source ?? FakePackageSource.Standard(), preview));
         IReadOnlyList<MigrationPlan> plans = await migrator.PlanAsync(await Discovery.FindAsync(Path.Combine(Root, path), all));
@@ -122,7 +131,10 @@ public sealed class TestFolder : IDisposable
     }
 
     /// <summary>Plans and writes.</summary>
-    public async Task<MigrationReport> MigrateAsync(IPackageSource? source = null, bool preview = false, string path = ".")
+    public async Task<MigrationReport> MigrateAsync(
+        IPackageSource? source = null,
+        bool preview = false,
+        string path = ".")
     {
         MigrationPlan plan = await PlanAsync(source, preview, path);
         Assert.IsFalse(plan.IsBlocked, string.Join("\n", plan.Solutions[0].Report.Entries));

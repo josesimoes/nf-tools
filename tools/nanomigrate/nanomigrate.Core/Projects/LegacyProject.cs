@@ -9,16 +9,30 @@ using nanoFramework.Tools.NanoMigrate.IO;
 namespace nanoFramework.Tools.NanoMigrate.Projects;
 
 /// <summary>A property of an old project, in document order.</summary>
-public sealed record LegacyProperty(string Name, string Value, string? Condition, string? GroupCondition, int Group, XElement Element);
+public sealed record LegacyProperty(
+    string Name,
+    string Value,
+    string? Condition,
+    string? GroupCondition,
+    int Group,
+    XElement Element);
 
 /// <summary>An item of an old project.</summary>
-public sealed record LegacyItem(string Type, string Include, IReadOnlyList<KeyValuePair<string, string>> Metadata, string? Condition, XElement Element)
+public sealed record LegacyItem(
+    string Type,
+    string Include,
+    IReadOnlyList<KeyValuePair<string, string>> Metadata,
+    string? Condition,
+    XElement Element)
 {
     public string? Get(string name) => Metadata.FirstOrDefault(m => string.Equals(m.Key, name, StringComparison.OrdinalIgnoreCase)).Value;
 }
 
 /// <summary>An entry of packages.config.</summary>
-public sealed record PackageEntry(string Id, string Version, bool DevelopmentDependency);
+public sealed record PackageEntry(
+    string Id,
+    string Version,
+    bool DevelopmentDependency);
 
 /// <summary>
 /// An .nfproj file, read as XML. It isn't evaluated with MSBuild, because it imports files that only exist with the Visual Studio extension.
@@ -27,7 +41,9 @@ public sealed partial class LegacyProject
 {
     private const string _testProjectGuidProperty = "TestProjectType";
 
-    private LegacyProject(string path, TextFile file)
+    private LegacyProject(
+        string path,
+        TextFile file)
     {
         FilePath = path;
         File = file;
@@ -150,7 +166,9 @@ public sealed partial class LegacyProject
         return project;
     }
 
-    private void AddItem(XElement item, string? groupCondition)
+    private void AddItem(
+        XElement item,
+        string? groupCondition)
     {
         var metadata = item.Attributes()
             .Where(a => a.Name.LocalName is not ("Include" or "Condition" or "Remove" or "Update" or "Exclude"))
@@ -198,7 +216,9 @@ public sealed partial class LegacyProject
         }
     }
 
-    internal static XElement ParseXml(string text, string path)
+    internal static XElement ParseXml(
+        string text,
+        string path)
     {
         try
         {

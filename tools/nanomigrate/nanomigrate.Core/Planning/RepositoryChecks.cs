@@ -15,7 +15,12 @@ public static partial class RepositoryChecks
 {
     private static readonly string[] s_textExtensions = [".yml", ".yaml", ".ps1", ".psm1", ".sh", ".cmd", ".bat", ".md", ".json", ".props", ".targets"];
 
-    public static void Check(SolutionUnit unit, IReadOnlyList<ProjectContext> projects, ChangeSet changes, string root, MigrationReport report)
+    public static void Check(
+        SolutionUnit unit,
+        IReadOnlyList<ProjectContext> projects,
+        ChangeSet changes,
+        string root,
+        MigrationReport report)
     {
         MsBuildFiles(unit, projects, root, report);
         Mentions(unit, changes, root, report);
@@ -27,7 +32,11 @@ public static partial class RepositoryChecks
             || Directory.Exists(Path.Combine(unit.Folder, "packages"));
     }
 
-    private static void MsBuildFiles(SolutionUnit unit, IReadOnlyList<ProjectContext> projects, string root, MigrationReport report)
+    private static void MsBuildFiles(
+        SolutionUnit unit,
+        IReadOnlyList<ProjectContext> projects,
+        string root,
+        MigrationReport report)
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -62,7 +71,11 @@ public static partial class RepositoryChecks
         }
     }
 
-    private static void Mentions(SolutionUnit unit, ChangeSet changes, string root, MigrationReport report)
+    private static void Mentions(
+        SolutionUnit unit,
+        ChangeSet changes,
+        string root,
+        MigrationReport report)
     {
         var names = changes.Deletes
             .Where(d => Path.GetExtension(d).ToLowerInvariant() is ".nfproj" or ".sln" or ".nuspec")
@@ -118,7 +131,10 @@ public static partial class RepositoryChecks
         }
     }
 
-    private static void OtherSolutions(SolutionUnit unit, string root, MigrationReport report)
+    private static void OtherSolutions(
+        SolutionUnit unit,
+        string root,
+        MigrationReport report)
     {
         var migrated = unit.Projects.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
@@ -139,7 +155,9 @@ public static partial class RepositoryChecks
         }
     }
 
-    private static void SolutionFilters(SolutionUnit unit, MigrationReport report)
+    private static void SolutionFilters(
+        SolutionUnit unit,
+        MigrationReport report)
     {
         foreach (string filter in Paths.Find(unit.Folder, "*.slnf"))
         {

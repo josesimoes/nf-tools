@@ -24,7 +24,9 @@ public static class SolutionFile
     /// <summary>
     /// The solution with the new project files and without the deleted items, as .slnx.
     /// </summary>
-    public static async Task<byte[]> ConvertAsync(string path, Func<string, bool> isDeleted)
+    public static async Task<byte[]> ConvertAsync(
+        string path,
+        Func<string, bool> isDeleted)
     {
         // read again, because the model is changed
         SolutionModel model = await LoadAsync(path);

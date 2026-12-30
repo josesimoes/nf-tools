@@ -116,7 +116,9 @@ internal static partial class NuspecStep
     }
 
     /// <summary>A nuspec belongs to the project whose build output it packs. Names aren't used.</summary>
-    private static (ProjectContext? Project, string Code, string Reason) Match(Nuspec nuspec, IReadOnlyList<ProjectContext> projects)
+    private static (ProjectContext? Project, string Code, string Reason) Match(
+        Nuspec nuspec,
+        IReadOnlyList<ProjectContext> projects)
     {
         if (nuspec.Problem is not null)
         {
@@ -168,7 +170,9 @@ internal static partial class NuspecStep
             ? name
             : project.Old.Name;
 
-    private static bool IsOutputOf(string file, string assembly) =>
+    private static bool IsOutputOf(
+        string file,
+        string assembly) =>
         file.StartsWith(assembly + ".", StringComparison.OrdinalIgnoreCase)
         && file[(assembly.Length + 1)..].ToLowerInvariant() is "*" or "dll" or "xml" or "pdb" or "pdbx" or "pe";
 
@@ -191,7 +195,11 @@ internal static partial class NuspecStep
         }
     }
 
-    private static void Move(MigrationContext migration, Nuspec nuspec, ProjectContext project, Dictionary<string, string> ids)
+    private static void Move(
+        MigrationContext migration,
+        Nuspec nuspec,
+        ProjectContext project,
+        Dictionary<string, string> ids)
     {
         string place = project.Place(nuspec.Path);
 
@@ -208,7 +216,10 @@ internal static partial class NuspecStep
         project.Done($"Moved `{Path.GetFileName(nuspec.Path)}` into the project.");
     }
 
-    private static void MoveMetadata(Nuspec nuspec, ProjectContext project, string place)
+    private static void MoveMetadata(
+        Nuspec nuspec,
+        ProjectContext project,
+        string place)
     {
         Set("id", "PackageId");
         Set("title", "Title");
@@ -265,7 +276,10 @@ internal static partial class NuspecStep
             project.New.SetProperty("PackageVersion", version);
         }
 
-        void Set(string element, string property, Func<string, string>? change = null)
+        void Set(
+            string element,
+            string property,
+            Func<string, string>? change = null)
         {
             if (nuspec.Metadata.TryGetValue(element, out string? value))
             {
@@ -290,7 +304,10 @@ internal static partial class NuspecStep
         return string.Join('\n', lines).Trim();
     }
 
-    private static void MoveFiles(Nuspec nuspec, ProjectContext project, string place)
+    private static void MoveFiles(
+        Nuspec nuspec,
+        ProjectContext project,
+        string place)
     {
         string folder = Path.GetDirectoryName(nuspec.Path)!;
         string assembly = AssemblyName(project);
@@ -344,7 +361,9 @@ internal static partial class NuspecStep
             project.Findings.Add("NM0406", place);
         }
 
-        void Pack(string include, string target)
+        void Pack(
+            string include,
+            string target)
         {
             if (!packed.Add($"{include}|{target}"))
             {
@@ -360,7 +379,9 @@ internal static partial class NuspecStep
     }
 
     /// <summary>The folder in the package, or the file name when the target renames the file.</summary>
-    private static string PackagePath(string source, string target)
+    private static string PackagePath(
+        string source,
+        string target)
     {
         string path = target.Trim('\\');
 
@@ -386,7 +407,11 @@ internal static partial class NuspecStep
             : path;
     }
 
-    private static void CompareDependencies(Nuspec nuspec, ProjectContext project, Dictionary<string, string> ids, string place)
+    private static void CompareDependencies(
+        Nuspec nuspec,
+        ProjectContext project,
+        Dictionary<string, string> ids,
+        string place)
     {
         var references = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var hidden = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

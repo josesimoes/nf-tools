@@ -21,7 +21,9 @@ public sealed class ProjectContext
 {
     private HashSet<string>? _nestedFolders;
 
-    public ProjectContext(LegacyProject old, MigrationContext migration)
+    public ProjectContext(
+        LegacyProject old,
+        MigrationContext migration)
     {
         Old = old;
         Migration = migration;
@@ -58,7 +60,10 @@ public sealed class ProjectContext
     /// <summary>Path of a file as it's shown in the report.</summary>
     public string Place(string path) => Paths.Display(Migration.BaseFolder, path);
 
-    public void Report(string code, string detail = "", string? place = null) =>
+    public void Report(
+        string code,
+        string detail = "",
+        string? place = null) =>
         Findings.Add(code, Place(place ?? Old.FilePath), detail);
 
     public void Done(string action) => Summary.Actions.Add(action);

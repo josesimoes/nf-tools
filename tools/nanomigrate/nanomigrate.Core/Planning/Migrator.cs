@@ -14,7 +14,9 @@ using nanoFramework.Tools.NanoMigrate.Source;
 namespace nanoFramework.Tools.NanoMigrate.Planning;
 
 /// <summary>A solution of a plan with its report.</summary>
-public sealed class SolutionPlan(SolutionUnit unit, MigrationReport report)
+public sealed class SolutionPlan(
+    SolutionUnit unit,
+    MigrationReport report)
 {
     public SolutionUnit Unit { get; } = unit;
 
@@ -27,7 +29,9 @@ public sealed class SolutionPlan(SolutionUnit unit, MigrationReport report)
 /// <summary>
 /// Solutions that are written together, because they share projects. It's all or nothing.
 /// </summary>
-public sealed class MigrationPlan(IReadOnlyList<SolutionPlan> solutions, ChangeSet changes)
+public sealed class MigrationPlan(
+    IReadOnlyList<SolutionPlan> solutions,
+    ChangeSet changes)
 {
     public IReadOnlyList<SolutionPlan> Solutions { get; } = solutions;
 
@@ -39,7 +43,9 @@ public sealed class MigrationPlan(IReadOnlyList<SolutionPlan> solutions, ChangeS
 /// <summary>
 /// Works out the whole migration in memory. Nothing is written here.
 /// </summary>
-public sealed class Migrator(PackageResolver resolver, IProgress<string>? progress = null)
+public sealed class Migrator(
+    PackageResolver resolver,
+    IProgress<string>? progress = null)
 {
     private const string _sdk = "nanoFramework.NET.Sdk";
 
@@ -86,7 +92,9 @@ public sealed class Migrator(PackageResolver resolver, IProgress<string>? progre
         return groups;
     }
 
-    private async Task<MigrationPlan> PlanGroupAsync(List<SolutionUnit> group, IReadOnlyList<SolutionUnit> all)
+    private async Task<MigrationPlan> PlanGroupAsync(
+        List<SolutionUnit> group,
+        IReadOnlyList<SolutionUnit> all)
     {
         string baseFolder = group.Select(u => u.Folder).Distinct(Paths.Comparer).Count() == 1
             ? group[0].Folder
@@ -159,7 +167,11 @@ public sealed class Migrator(PackageResolver resolver, IProgress<string>? progre
         return new MigrationPlan(solutions, migration.Changes);
     }
 
-    private static async Task<ProjectContext?> PlanProjectAsync(MigrationContext migration, string path, string sdkVersion, MigrationReport problems)
+    private static async Task<ProjectContext?> PlanProjectAsync(
+        MigrationContext migration,
+        string path,
+        string sdkVersion,
+        MigrationReport problems)
     {
         string place = Paths.Display(migration.BaseFolder, path);
 
@@ -202,7 +214,9 @@ public sealed class Migrator(PackageResolver resolver, IProgress<string>? progre
     }
 
     /// <summary>Puts the new project file and the deletions in the changes.</summary>
-    private static void Finish(MigrationContext migration, ProjectContext context)
+    private static void Finish(
+        MigrationContext migration,
+        ProjectContext context)
     {
         LegacyProject old = context.Old;
 
@@ -309,7 +323,10 @@ public sealed class Migrator(PackageResolver resolver, IProgress<string>? progre
     }
 
     /// <summary>Places are relative to the folder of the group. This makes them relative to the folder of the solution.</summary>
-    private static ReportEntry Relative(MigrationContext migration, SolutionUnit unit, ReportEntry entry) =>
+    private static ReportEntry Relative(
+        MigrationContext migration,
+        SolutionUnit unit,
+        ReportEntry entry) =>
         Paths.Equal(migration.BaseFolder, unit.Folder)
             ? entry
             : entry with { Place = Paths.Display(unit.Folder, Path.GetFullPath(entry.Place, migration.BaseFolder)) };
@@ -330,7 +347,9 @@ public sealed class Migrator(PackageResolver resolver, IProgress<string>? progre
         return common;
     }
 
-    private sealed class ProjectSummaryBuilder(ProjectContext context, SolutionUnit unit)
+    private sealed class ProjectSummaryBuilder(
+        ProjectContext context,
+        SolutionUnit unit)
     {
         public ProjectSummary Build()
         {

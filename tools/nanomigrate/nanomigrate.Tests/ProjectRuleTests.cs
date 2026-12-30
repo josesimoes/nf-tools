@@ -12,24 +12,37 @@ public class ProjectRuleTests
 {
     private const string _core = "nanoFramework.CoreLibrary/1.17.11";
 
-    private static async Task<(XElement Project, MigrationReport Report)> MigrateAsync(TestFolder folder, string project = "App/App.csproj")
+    private static async Task<(XElement Project, MigrationReport Report)> MigrateAsync(
+        TestFolder folder,
+        string project = "App/App.csproj")
     {
         MigrationReport report = await folder.MigrateAsync();
 
         return (XElement.Parse(folder.Read(project)), report);
     }
 
-    private static TestFolder App(string items = "", string properties = "", string root = "", params string[] packages) =>
+    private static TestFolder App(
+        string items = "",
+        string properties = "",
+        string root = "",
+        params string[] packages) =>
         new TestFolder()
             .Project("App/App.nfproj", items, properties, root, packages.Length == 0 ? [_core] : packages)
             .Solution("App.sln", "App/App.nfproj");
 
-    private static string? Property(XElement project, string name) => project.Elements("PropertyGroup").Elements(name).LastOrDefault()?.Value;
+    private static string? Property(
+        XElement project,
+        string name) => project.Elements("PropertyGroup").Elements(name).LastOrDefault()?.Value;
 
-    private static string[] Items(XElement project, string type, string attribute = "Include") =>
+    private static string[] Items(
+        XElement project,
+        string type,
+        string attribute = "Include") =>
         [.. project.Elements("ItemGroup").Elements(type).Select(e => (string?)e.Attribute(attribute)).OfType<string>()];
 
-    private static string[] Details(MigrationReport report, string code) => [.. report.Entries.Where(e => e.Code == code).Select(e => e.Detail)];
+    private static string[] Details(
+        MigrationReport report,
+        string code) => [.. report.Entries.Where(e => e.Code == code).Select(e => e.Detail)];
 
     [TestMethod]
     public async Task EmptyOutputTypeIsLeftOut()
@@ -46,7 +59,10 @@ public class ProjectRuleTests
     [TestMethod]
     [DataRow(false, @"$(MSBuildProjectDirectory)\nano.runsettings", "net10.0")]
     [DataRow(true, null, "net48")]
-    public async Task UnnamedRunSettingsAreUsedWhenThereIsNoOther(bool hasDefault, string? property, string framework)
+    public async Task UnnamedRunSettingsAreUsedWhenThereIsNoOther(
+        bool hasDefault,
+        string? property,
+        string framework)
     {
         using TestFolder folder = App(packages: [_core, "nanoFramework.TestFramework/2.1.107"]);
         const string settings = "<RunSettings><RunConfiguration><TargetFrameworkVersion>net48</TargetFrameworkVersion></RunConfiguration></RunSettings>";
@@ -184,7 +200,9 @@ public class ProjectRuleTests
     [TestMethod]
     [DataRow("App.Other", "false")]
     [DataRow("App.Resources", null)]
-    public async Task ResourceDesignerNamespace(string designerNamespace, string? expected)
+    public async Task ResourceDesignerNamespace(
+        string designerNamespace,
+        string? expected)
     {
         using TestFolder folder = App("""
             <Compile Include="Resources\Resource.Designer.cs" />

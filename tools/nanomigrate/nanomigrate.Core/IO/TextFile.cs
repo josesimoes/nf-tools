@@ -10,7 +10,11 @@ namespace nanoFramework.Tools.NanoMigrate.IO;
 /// </summary>
 public sealed class TextFile
 {
-    private TextFile(string path, string text, Encoding encoding, byte[] preamble)
+    private TextFile(
+        string path,
+        string text,
+        Encoding encoding,
+        byte[] preamble)
     {
         Path = path;
         Text = text;
@@ -30,7 +34,9 @@ public sealed class TextFile
 
     public static TextFile Read(string path) => Decode(path, File.ReadAllBytes(path));
 
-    public static TextFile Decode(string path, byte[] bytes)
+    public static TextFile Decode(
+        string path,
+        byte[] bytes)
     {
         foreach (Encoding candidate in new Encoding[] { new UTF8Encoding(true), Encoding.Unicode, Encoding.BigEndianUnicode })
         {

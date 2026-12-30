@@ -25,7 +25,9 @@ public sealed class AssemblyInfoRule : IProjectRule
         return Task.CompletedTask;
     }
 
-    private static void Apply(ProjectContext context, string path)
+    private static void Apply(
+        ProjectContext context,
+        string path)
     {
         TextFile file = TextFile.Read(path);
         AssemblyInfoFile info = AssemblyInfoFile.Parse(file.Text);
@@ -80,7 +82,9 @@ public sealed class AssemblyInfoRule : IProjectRule
         }
     }
 
-    private static void Remove(ProjectContext context, string path)
+    private static void Remove(
+        ProjectContext context,
+        string path)
     {
         if (context.IsGlobbed(path))
         {
@@ -88,7 +92,9 @@ public sealed class AssemblyInfoRule : IProjectRule
         }
     }
 
-    private static void Move(ProjectContext context, AssemblyInfoFile info)
+    private static void Move(
+        ProjectContext context,
+        AssemblyInfoFile info)
     {
         bool nerdbank = context.UsesNerdbank;
         var moved = new List<string>();

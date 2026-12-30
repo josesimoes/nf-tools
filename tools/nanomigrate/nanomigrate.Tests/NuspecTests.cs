@@ -11,7 +11,10 @@ public class NuspecTests
 {
     private const string _core = "nanoFramework.CoreLibrary/1.17.11";
 
-    private static string Nuspec(string files, string metadata = "", string dependencies = "nanoFramework.CoreLibrary") => $"""
+    private static string Nuspec(
+        string files,
+        string metadata = "",
+        string dependencies = "nanoFramework.CoreLibrary") => $"""
         <?xml version="1.0" encoding="utf-8"?>
         <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
           <metadata>
@@ -105,7 +108,10 @@ public class NuspecTests
     [DataRow("""<file src="Lib\bin\Release\Lib.*" target="lib" /><file src="Lib\bin\Release\Other.dll" target="lib" />""", "", "NM0403")]
     [DataRow("""<file src="README.md" target="docs\" />""", "", "NM0403")]
     [DataRow("""<file src="Gone\bin\Release\Gone.*" target="lib" />""", "", "NM0403")]
-    public async Task IsLeftAlone(string files, string metadata, string code)
+    public async Task IsLeftAlone(
+        string files,
+        string metadata,
+        string code)
     {
         using TestFolder folder = Lib();
         folder.Write("x.nuspec", Nuspec(files, metadata));

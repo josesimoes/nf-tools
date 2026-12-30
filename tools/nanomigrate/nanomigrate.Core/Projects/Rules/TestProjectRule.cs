@@ -67,7 +67,9 @@ public sealed partial class TestProjectRule : IProjectRule
         return Task.CompletedTask;
     }
 
-    private static string? ResolveConfigured(ProjectContext context, string value)
+    private static string? ResolveConfigured(
+        ProjectContext context,
+        string value)
     {
         string expanded = context.Old.Expand(value)
             .Replace("$(SolutionDir)", Path.TrimEndingDirectorySeparator(context.Migration.BaseFolder) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
@@ -95,7 +97,10 @@ public sealed partial class TestProjectRule : IProjectRule
         return null;
     }
 
-    internal static string Update(string text, bool previewSdk, string newLine)
+    internal static string Update(
+        string text,
+        bool previewSdk,
+        string newLine)
     {
         text = TargetFramework().Replace(text, "${1}net10.0${3}");
 

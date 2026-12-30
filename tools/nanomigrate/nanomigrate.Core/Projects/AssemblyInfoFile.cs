@@ -10,7 +10,9 @@ using Microsoft.CodeAnalysis.Text;
 namespace nanoFramework.Tools.NanoMigrate.Projects;
 
 /// <summary>An InternalsVisibleTo attribute.</summary>
-public sealed record FriendAssembly(string Name, string? PublicKey);
+public sealed record FriendAssembly(
+    string Name,
+    string? PublicKey);
 
 /// <summary>
 /// The assembly attributes of an AssemblyInfo.cs file.
@@ -129,7 +131,9 @@ public sealed class AssemblyInfoFile
         _ => null,
     };
 
-    private static bool Goes(AttributeSyntax attribute, bool keepFriends)
+    private static bool Goes(
+        AttributeSyntax attribute,
+        bool keepFriends)
     {
         string name = NameOf(attribute);
 

@@ -4,7 +4,11 @@
 namespace nanoFramework.Tools.NanoMigrate.Planning;
 
 /// <summary>Writing failed halfway.</summary>
-public sealed class PlanWriteException(string message, IReadOnlyList<string> written, IReadOnlyList<string> deleted, Exception inner)
+public sealed class PlanWriteException(
+    string message,
+    IReadOnlyList<string> written,
+    IReadOnlyList<string> deleted,
+    Exception inner)
     : Exception(message, inner)
 {
     public IReadOnlyList<string> Written { get; } = written;
@@ -15,7 +19,9 @@ public sealed class PlanWriteException(string message, IReadOnlyList<string> wri
 /// <summary>The disk, so that a test can make it fail.</summary>
 public interface IFileSystem
 {
-    void Write(string path, byte[] content);
+    void Write(
+        string path,
+        byte[] content);
 
     void Delete(string path);
 }
@@ -23,7 +29,9 @@ public interface IFileSystem
 /// <summary>The real disk.</summary>
 public sealed class DiskFileSystem : IFileSystem
 {
-    public void Write(string path, byte[] content)
+    public void Write(
+        string path,
+        byte[] content)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllBytes(path, content);
@@ -37,7 +45,9 @@ public sealed class DiskFileSystem : IFileSystem
 /// </summary>
 public static class PlanWriter
 {
-    public static void Apply(ChangeSet changes, IFileSystem? files = null)
+    public static void Apply(
+        ChangeSet changes,
+        IFileSystem? files = null)
     {
         files ??= new DiskFileSystem();
         var written = new List<string>();

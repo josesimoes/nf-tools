@@ -100,7 +100,9 @@ public sealed class ReferenceRule : IProjectRule
         return index >= 0 && index + 1 < parts.Length - 1 ? parts[index + 1] : null;
     }
 
-    private static bool IsFolderOf(string folder, string id) =>
+    private static bool IsFolderOf(
+        string folder,
+        string id) =>
         folder.Length > id.Length + 1
         && folder.StartsWith(id + ".", StringComparison.OrdinalIgnoreCase)
         && char.IsAsciiDigit(folder[id.Length + 1]);

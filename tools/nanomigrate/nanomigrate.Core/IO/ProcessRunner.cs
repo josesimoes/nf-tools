@@ -11,7 +11,10 @@ namespace nanoFramework.Tools.NanoMigrate.IO;
 public static class ProcessRunner
 {
     /// <returns>Exit code and output, or null when the program isn't installed.</returns>
-    public static async Task<(int ExitCode, string Output)?> RunAsync(string program, string folder, params string[] arguments)
+    public static async Task<(int ExitCode, string Output)?> RunAsync(
+        string program,
+        string folder,
+        params string[] arguments)
     {
         var start = new ProcessStartInfo(program)
         {

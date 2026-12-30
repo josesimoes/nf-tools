@@ -97,7 +97,11 @@ internal sealed partial class SourceRewriter
     private readonly HashSet<string> _reportedOwn = new(StringComparer.Ordinal);
     private bool _usesSpans;
 
-    public SourceRewriter(SemanticModel model, DeclaredNames project, DeclaredNames solution, bool isTest)
+    public SourceRewriter(
+        SemanticModel model,
+        DeclaredNames project,
+        DeclaredNames solution,
+        bool isTest)
     {
         _model = model;
         _root = model.SyntaxTree.GetRoot();
@@ -144,15 +148,22 @@ internal sealed partial class SourceRewriter
         return _result;
     }
 
-    private void Replace(TextSpan span, string text) => _result.Changes.Add(new TextChange(span, text));
+    private void Replace(
+        TextSpan span,
+        string text) => _result.Changes.Add(new TextChange(span, text));
 
     private void Count(string kind) => _result.Done[kind] = _result.Done.GetValueOrDefault(kind) + 1;
 
-    private void Leave(SyntaxNode node, string message, string code = "NM0703") =>
+    private void Leave(
+        SyntaxNode node,
+        string message,
+        string code = "NM0703") =>
         _result.Left.Add((code, node.SyntaxTree.GetLineSpan(node.Span).StartLinePosition.Line + 1, message));
 
     /// <summary>True when the project declares this name itself. It's reported once for each file.</summary>
-    private bool IsOwn(SyntaxNode node, string name)
+    private bool IsOwn(
+        SyntaxNode node,
+        string name)
     {
         if (!_project.Contains(name))
         {

@@ -10,13 +10,18 @@ public class PackageResolverTests
 {
     private const string _id = "nanoFramework.X";
 
-    private static Task<PackageDecision> ResolveAsync(FakePackageSource source, string current, bool preview = false) =>
+    private static Task<PackageDecision> ResolveAsync(
+        FakePackageSource source,
+        string current,
+        bool preview = false) =>
         new PackageResolver(source, preview).ResolveAsync(_id, current);
 
     [TestMethod]
     [DataRow(false, "2.0.0")]
     [DataRow(true, "2.1.0-preview.1")]
-    public async Task StableExists(bool preview, string expected)
+    public async Task StableExists(
+        bool preview,
+        string expected)
     {
         var source = new FakePackageSource()
             .Add(_id, "1.0.0", AssemblyFormat.Old)
@@ -41,7 +46,9 @@ public class PackageResolverTests
     [TestMethod]
     [DataRow(false, "1.5.0")]
     [DataRow(true, "1.6.0-preview.1")]
-    public async Task NoNewFormatTakesTheNewest(bool preview, string expected)
+    public async Task NoNewFormatTakesTheNewest(
+        bool preview,
+        string expected)
     {
         var source = new FakePackageSource()
             .Add(_id, "1.0.0", AssemblyFormat.Old)
@@ -113,7 +120,9 @@ public class PackageResolverTests
     [TestMethod]
     [DataRow(false, "3.0.0")]
     [DataRow(true, "4.0.0-preview.1")]
-    public async Task StableAndPreviewTogether(bool preview, string expected)
+    public async Task StableAndPreviewTogether(
+        bool preview,
+        string expected)
     {
         var source = new FakePackageSource()
             .Add(_id, "2.0.0", AssemblyFormat.Old)

@@ -68,7 +68,9 @@ public sealed partial class PropertiesRule : IProjectRule
         return Task.CompletedTask;
     }
 
-    private static void Apply(ProjectContext context, LegacyProperty property)
+    private static void Apply(
+        ProjectContext context,
+        LegacyProperty property)
     {
         string name = property.Name;
         string? condition = Rename(property.Condition);
@@ -154,11 +156,15 @@ public sealed partial class PropertiesRule : IProjectRule
             ? null
             : PropertyReference().Replace(value, m => s_renamed.TryGetValue(m.Groups[1].Value, out string? name) ? $"$({name}" : m.Value);
 
-    private static bool Uses(string? condition, string name) =>
+    private static bool Uses(
+        string? condition,
+        string name) =>
         condition is not null
         && PropertyReference().Matches(condition).Any(m => string.Equals(m.Groups[1].Value, name, StringComparison.OrdinalIgnoreCase));
 
-    private static bool IsDefaultDocumentationFile(string path, string assemblyName)
+    private static bool IsDefaultDocumentationFile(
+        string path,
+        string assemblyName)
     {
         string normalized = path.Replace('/', '\\').Replace("$(AssemblyName)", assemblyName, StringComparison.OrdinalIgnoreCase);
         int slash = normalized.LastIndexOf('\\');

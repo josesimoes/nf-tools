@@ -32,7 +32,10 @@ public sealed class NewProject
     public List<XElement> SharedImports { get; } = [];
 
     /// <summary>Copies a property of the old project, in its group.</summary>
-    public void CopyProperty(int group, string? groupCondition, XElement property)
+    public void CopyProperty(
+        int group,
+        string? groupCondition,
+        XElement property)
     {
         if (_propertyGroups.Count == 0 || (string?)_propertyGroups[^1].Group.Attribute("Condition") != groupCondition)
         {
@@ -50,7 +53,10 @@ public sealed class NewProject
     }
 
     /// <summary>Adds a property that the tool writes.</summary>
-    public void SetProperty(string name, string value, string? condition = null)
+    public void SetProperty(
+        string name,
+        string value,
+        string? condition = null)
     {
         _addedProperties.RemoveAll(p => p.Name.LocalName == name && (string?)p.Attribute("Condition") == condition);
 
@@ -68,9 +74,15 @@ public sealed class NewProject
         _addedProperties.Concat(_propertyGroups.SelectMany(g => g.Group.Elements()))
             .LastOrDefault(p => string.Equals(p.Name.LocalName, name, StringComparison.OrdinalIgnoreCase))?.Value;
 
-    public void AddItem(XElement item, string? condition = null) => _items.Add((condition, item));
+    public void AddItem(
+        XElement item,
+        string? condition = null) => _items.Add((condition, item));
 
-    public static XElement Item(string type, string attribute, string value, IEnumerable<KeyValuePair<string, string>>? metadata = null)
+    public static XElement Item(
+        string type,
+        string attribute,
+        string value,
+        IEnumerable<KeyValuePair<string, string>>? metadata = null)
     {
         var item = new XElement(type, new XAttribute(attribute, value));
 
@@ -149,7 +161,9 @@ public sealed class NewProject
         return builder.ToString();
     }
 
-    private static void AddGroup(List<XElement> blocks, List<XElement> items)
+    private static void AddGroup(
+        List<XElement> blocks,
+        List<XElement> items)
     {
         if (items.Count > 0)
         {
@@ -157,7 +171,9 @@ public sealed class NewProject
         }
     }
 
-    private static string Serialize(XElement element, string newLine)
+    private static string Serialize(
+        XElement element,
+        string newLine)
     {
         var settings = new XmlWriterSettings
         {

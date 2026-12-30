@@ -14,12 +14,16 @@ public static class Paths
 
     public static StringComparer Comparer => StringComparer.OrdinalIgnoreCase;
 
-    public static bool Equal(string a, string b) => Comparer.Equals(Path.GetFullPath(a), Path.GetFullPath(b));
+    public static bool Equal(
+        string a,
+        string b) => Comparer.Equals(Path.GetFullPath(a), Path.GetFullPath(b));
 
     /// <summary>
     /// Full path of a path written in a project file, with the case found on disk.
     /// </summary>
-    public static string Resolve(string baseFolder, string relative)
+    public static string Resolve(
+        string baseFolder,
+        string relative)
     {
         string native = relative.Trim().Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
         string full = Path.GetFullPath(native, Path.GetFullPath(baseFolder));
@@ -64,7 +68,9 @@ public static class Paths
         return current;
     }
 
-    public static bool IsInside(string folder, string path)
+    public static bool IsInside(
+        string folder,
+        string path)
     {
         string prefix = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + Path.DirectorySeparatorChar;
 
@@ -72,15 +78,22 @@ public static class Paths
     }
 
     /// <summary>Relative path with '/', for the report.</summary>
-    public static string Display(string baseFolder, string path) => Path.GetRelativePath(baseFolder, path).Replace('\\', '/');
+    public static string Display(
+        string baseFolder,
+        string path) => Path.GetRelativePath(baseFolder, path).Replace('\\', '/');
 
     /// <summary>Relative path with '\', as written in project files.</summary>
-    public static string ForProject(string baseFolder, string path) => Path.GetRelativePath(baseFolder, path).Replace('/', '\\');
+    public static string ForProject(
+        string baseFolder,
+        string path) => Path.GetRelativePath(baseFolder, path).Replace('/', '\\');
 
     /// <summary>
     /// All files under a folder that match a pattern, without build output, packages and folders that start with a dot.
     /// </summary>
-    public static IEnumerable<string> Find(string folder, string pattern, Func<string, bool>? skipFolder = null)
+    public static IEnumerable<string> Find(
+        string folder,
+        string pattern,
+        Func<string, bool>? skipFolder = null)
     {
         if (!Directory.Exists(folder))
         {
@@ -111,7 +124,9 @@ public static class Paths
     }
 
     /// <summary>Files that match an MSBuild wildcard.</summary>
-    public static IEnumerable<string> Expand(string baseFolder, string include)
+    public static IEnumerable<string> Expand(
+        string baseFolder,
+        string include)
     {
         string normalized = include.Replace('\\', '/');
 

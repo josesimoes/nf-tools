@@ -15,7 +15,11 @@ public sealed class MigrationContext
     private readonly Dictionary<string, LegacyProject?> _projects = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, List<LegacyProject>>? _assemblyInfoUsers;
 
-    public MigrationContext(PackageResolver resolver, string baseFolder, string rootFolder, IEnumerable<string> projectPaths)
+    public MigrationContext(
+        PackageResolver resolver,
+        string baseFolder,
+        string rootFolder,
+        IEnumerable<string> projectPaths)
     {
         Resolver = resolver;
         BaseFolder = baseFolder;

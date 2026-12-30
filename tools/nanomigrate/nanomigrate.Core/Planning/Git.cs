@@ -27,7 +27,11 @@ public static class Git
         return null;
     }
 
-    public static async Task CheckAsync(string folder, IReadOnlyCollection<string> deletes, MigrationReport report, string baseFolder)
+    public static async Task CheckAsync(
+        string folder,
+        IReadOnlyCollection<string> deletes,
+        MigrationReport report,
+        string baseFolder)
     {
         string? root = FindRoot(folder);
 

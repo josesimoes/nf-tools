@@ -9,7 +9,10 @@ namespace nanoFramework.Tools.NanoMigrate.Reporting;
 /// <param name="Code">Report code.</param>
 /// <param name="Place">File, relative to the solution folder, with a line number when there is one.</param>
 /// <param name="Detail">What was found there.</param>
-public sealed record ReportEntry(string Code, string Place, string Detail = "")
+public sealed record ReportEntry(
+    string Code,
+    string Place,
+    string Detail = "")
 {
     public ReportCode Info => ReportCodes.Get(Code);
 
@@ -19,7 +22,11 @@ public sealed record ReportEntry(string Code, string Place, string Detail = "")
 /// <summary>
 /// What happened to one package.
 /// </summary>
-public sealed record PackageChange(string Id, string Before, string After, string Note = "")
+public sealed record PackageChange(
+    string Id,
+    string Before,
+    string After,
+    string Note = "")
 {
     public bool IsChange => Before != After;
 }
@@ -27,7 +34,9 @@ public sealed record PackageChange(string Id, string Before, string After, strin
 /// <summary>
 /// What was done to one project.
 /// </summary>
-public sealed class ProjectSummary(string name, string path)
+public sealed class ProjectSummary(
+    string name,
+    string path)
 {
     public string Name { get; } = name;
 
@@ -79,7 +88,10 @@ public sealed class MigrationReport(string name)
     /// <summary>True when there's something to check or finish.</summary>
     public bool HasFindings => _entries.Any(e => e.Severity is Severity.ToDo or Severity.WorthChecking);
 
-    public void Add(string code, string place, string detail = "") => Add(new ReportEntry(code, place, detail));
+    public void Add(
+        string code,
+        string place,
+        string detail = "") => Add(new ReportEntry(code, place, detail));
 
     public void Add(ReportEntry entry)
     {

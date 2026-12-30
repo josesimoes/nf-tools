@@ -10,10 +10,18 @@ using nanoFramework.Tools.NanoMigrate.Reporting;
 namespace nanoFramework.Tools.NanoMigrate.Building;
 
 /// <summary>A hint for a build error.</summary>
-public sealed record BuildHint(string[] Codes, string[] Contains, string Hint);
+public sealed record BuildHint(
+    string[] Codes,
+    string[] Contains,
+    string Hint);
 
 /// <summary>An error of the build.</summary>
-public sealed record BuildError(string Code, string Message, string? File, int Line, string? Project);
+public sealed record BuildError(
+    string Code,
+    string Message,
+    string? File,
+    int Line,
+    string? Project);
 
 /// <summary>
 /// Restores and builds the result.
@@ -52,7 +60,10 @@ public static partial class Builder
             .Any(l => int.TryParse(l.Split('.')[0], out int major) && major >= 10);
     }
 
-    public static async Task BuildAsync(SolutionPlan plan, bool restoreOnly, IReadOnlyList<string>? sources = null)
+    public static async Task BuildAsync(
+        SolutionPlan plan,
+        bool restoreOnly,
+        IReadOnlyList<string>? sources = null)
     {
         MigrationReport report = plan.Report;
         string folder = plan.Unit.Folder;

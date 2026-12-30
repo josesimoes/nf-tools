@@ -17,7 +17,9 @@ public sealed class ChangeSet
 
     public IReadOnlyCollection<string> Deletes => _deletes;
 
-    public void Write(string path, byte[] content)
+    public void Write(
+        string path,
+        byte[] content)
     {
         path = Path.GetFullPath(path);
         _deletes.Remove(path);

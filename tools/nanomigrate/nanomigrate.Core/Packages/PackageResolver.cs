@@ -30,7 +30,9 @@ public sealed class PackageNotFoundException(string message) : Exception(message
 /// <summary>
 /// Picks package versions by assembly format, never by version number.
 /// </summary>
-public sealed class PackageResolver(IPackageSource source, bool preview)
+public sealed class PackageResolver(
+    IPackageSource source,
+    bool preview)
 {
     private readonly ConcurrentDictionary<string, Lazy<Task<IReadOnlyList<PackageVersionInfo>?>>> _versions = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<(string, string), Lazy<Task<PackageContent>>> _contents = new();
@@ -50,7 +52,9 @@ public sealed class PackageResolver(IPackageSource source, bool preview)
             : throw new PackageNotFoundException($"{id} isn't on {Source.Description}");
     }
 
-    private Task<PackageContent> ContentAsync(string id, NuGetVersion version) =>
+    private Task<PackageContent> ContentAsync(
+        string id,
+        NuGetVersion version) =>
         _contents.GetOrAdd((id.ToLowerInvariant(), version.ToNormalizedString()), _ => new(() => Source.GetContentAsync(id, version))).Value;
 
     /// <summary>
@@ -101,7 +105,9 @@ public sealed class PackageResolver(IPackageSource source, bool preview)
 
     /// <exception cref="PackageNotFoundException">The package or the version in use doesn't exist.</exception>
     /// <exception cref="PackageSourceException">A source can't be reached.</exception>
-    public async Task<PackageDecision> ResolveAsync(string id, string currentVersion)
+    public async Task<PackageDecision> ResolveAsync(
+        string id,
+        string currentVersion)
     {
         IReadOnlyList<PackageVersionInfo> versions = await VersionsAsync(id);
 

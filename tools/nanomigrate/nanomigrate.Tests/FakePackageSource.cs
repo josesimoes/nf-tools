@@ -21,7 +21,12 @@ public sealed class FakePackageSource : IPackageSource
     /// <summary>The versions whose content was asked for.</summary>
     public List<string> Downloads { get; } = [];
 
-    public FakePackageSource Add(string id, string version, AssemblyFormat format = AssemblyFormat.New, bool listed = true, string? replacement = null)
+    public FakePackageSource Add(
+        string id,
+        string version,
+        AssemblyFormat format = AssemblyFormat.New,
+        bool listed = true,
+        string? replacement = null)
     {
         if (!_packages.TryGetValue(id, out var versions))
         {
@@ -33,7 +38,10 @@ public sealed class FakePackageSource : IPackageSource
         return this;
     }
 
-    public FakePackageSource AddAssembly(string id, string version, PackageAssembly assembly)
+    public FakePackageSource AddAssembly(
+        string id,
+        string version,
+        PackageAssembly assembly)
     {
         string key = $"{id}/{NuGetVersion.Parse(version)}";
 
@@ -47,7 +55,9 @@ public sealed class FakePackageSource : IPackageSource
         return this;
     }
 
-    public Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(string id, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(
+        string id,
+        CancellationToken cancellationToken = default)
     {
         if (Offline)
         {
@@ -58,7 +68,10 @@ public sealed class FakePackageSource : IPackageSource
             _packages.TryGetValue(id, out var versions) ? [.. versions.Select(v => v.Info)] : null);
     }
 
-    public Task<PackageContent> GetContentAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default)
+    public Task<PackageContent> GetContentAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default)
     {
         lock (Downloads)
         {
@@ -68,7 +81,10 @@ public sealed class FakePackageSource : IPackageSource
         return Task.FromResult(_packages[id].First(v => v.Info.Version == version).Content);
     }
 
-    public Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default) =>
+    public Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<PackageAssembly>>(_assemblies.TryGetValue($"{id}/{version}", out List<PackageAssembly>? list) ? list : []);
 
     /// <summary>The packages that the small solutions of the tests use, as they are on nuget.org.</summary>

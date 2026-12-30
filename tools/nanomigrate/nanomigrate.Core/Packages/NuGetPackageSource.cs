@@ -30,7 +30,10 @@ public sealed class NuGetPackageSource : IPackageSource, IDisposable
     /// <param name="folder">Where the search for NuGet.Config starts.</param>
     /// <param name="sources">Sources to use in place of the configured ones.</param>
     /// <param name="formatCachePath">File that remembers the format of packages, outside the repository. Null for none.</param>
-    public NuGetPackageSource(string folder, IReadOnlyList<string>? sources = null, string? formatCachePath = null)
+    public NuGetPackageSource(
+        string folder,
+        IReadOnlyList<string>? sources = null,
+        string? formatCachePath = null)
     {
         ISettings settings = Settings.LoadDefaultSettings(folder);
         List<PackageSource> packageSources;
@@ -65,7 +68,9 @@ public sealed class NuGetPackageSource : IPackageSource, IDisposable
         return _repositories;
     }
 
-    public async Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(string id, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(
+        string id,
+        CancellationToken cancellationToken = default)
     {
         var versions = new Dictionary<NuGetVersion, PackageVersionInfo>();
 
@@ -97,7 +102,10 @@ public sealed class NuGetPackageSource : IPackageSource, IDisposable
         return versions.Count == 0 ? null : [.. versions.Values];
     }
 
-    public async Task<PackageContent> GetContentAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default)
+    public async Task<PackageContent> GetContentAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default)
     {
         string key = $"{id}/{version.ToNormalizedString()}|{Description}".ToLowerInvariant();
 
@@ -115,7 +123,10 @@ public sealed class NuGetPackageSource : IPackageSource, IDisposable
         return content;
     }
 
-    public async Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default)
     {
         byte[]? bytes;
 
@@ -180,10 +191,16 @@ public sealed class NuGetPackageSource : IPackageSource, IDisposable
         return new PackageContent(format, analyzers);
     }
 
-    private Task<byte[]?> DownloadAsync(string id, NuGetVersion version, CancellationToken cancellationToken) =>
+    private Task<byte[]?> DownloadAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken) =>
         _packages.GetOrAdd($"{id}/{version.ToNormalizedString()}", _ => new(() => DownloadCoreAsync(id, version, cancellationToken))).Value;
 
-    private async Task<byte[]?> DownloadCoreAsync(string id, NuGetVersion version, CancellationToken cancellationToken)
+    private async Task<byte[]?> DownloadCoreAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken)
     {
         string lowerId = id.ToLowerInvariant();
         string lowerVersion = version.ToNormalizedString().ToLowerInvariant();

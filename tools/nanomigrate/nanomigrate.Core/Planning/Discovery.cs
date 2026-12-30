@@ -36,7 +36,9 @@ public sealed class SolutionUnit
 /// </summary>
 public static class Discovery
 {
-    public static async Task<IReadOnlyList<SolutionUnit>> FindAsync(string path, bool all)
+    public static async Task<IReadOnlyList<SolutionUnit>> FindAsync(
+        string path,
+        bool all)
     {
         path = Path.GetFullPath(path);
 
@@ -87,7 +89,9 @@ public static class Discovery
     }
 
     /// <summary>Projects that are only migrated when no solution has them.</summary>
-    private static async Task<SolutionUnit> ForProjectsAsync(List<string> projects, string folder)
+    private static async Task<SolutionUnit> ForProjectsAsync(
+        List<string> projects,
+        string folder)
     {
         string root = Git.FindRoot(folder) ?? Path.GetPathRoot(folder)!;
 

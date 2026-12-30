@@ -15,7 +15,10 @@ public class SourceTests
     private const string _core = "nanoFramework.CoreLibrary/1.17.11";
     private const string _framework = "nanoFramework.TestFramework/3.0.87";
 
-    private static TestFolder Project(string code, bool test = true, string other = "")
+    private static TestFolder Project(
+        string code,
+        bool test = true,
+        string other = "")
     {
         var folder = new TestFolder();
         folder.Project(
@@ -33,7 +36,10 @@ public class SourceTests
         return folder;
     }
 
-    private static async Task<(string Code, MigrationReport Report)> Migrate(string code, bool test = true, string other = "")
+    private static async Task<(string Code, MigrationReport Report)> Migrate(
+        string code,
+        bool test = true,
+        string other = "")
     {
         using TestFolder folder = Project(code, test, other);
         MigrationReport report = await folder.MigrateAsync();
@@ -64,7 +70,9 @@ public class SourceTests
     [DataRow("var f = nanoFramework.Runtime.Native.GC.Run(true);", "var f = (uint)System.GC.GetTotalMemory(true);")]
     [DataRow("var f = nanoFramework.Runtime.Native.GC.Run(true).ToString();", "var f = ((uint)System.GC.GetTotalMemory(true)).ToString();")]
     [DataRow("nanoFramework.Runtime.Native.GC.EnableGCMessages(true);", "System.GC.EnableGCMessages(true);")]
-    public async Task IsReplaced(string before, string after)
+    public async Task IsReplaced(
+        string before,
+        string after)
     {
         (string code, MigrationReport report) = await Migrate(Body(before));
 
@@ -80,7 +88,9 @@ public class SourceTests
     [DataRow("Assert.IsType(t, x);", "NM0501")]
     [DataRow("Assert.DoesNotContains(null, \"a\");", "NM0501")]
     [DataRow("Assert.Equal(expected: 1, actual: 2);", "NM0501")]
-    public async Task IsLeftAlone(string statements, string? entry)
+    public async Task IsLeftAlone(
+        string statements,
+        string? entry)
     {
         (string code, MigrationReport report) = await Migrate(Body(statements));
 
@@ -172,7 +182,9 @@ public class SourceTests
         Assert.AreEqual(code, folder.Read("App/A.cs"));
     }
 
-    private static byte[] Compile(string name, string code)
+    private static byte[] Compile(
+        string name,
+        string code)
     {
         var compilation = CSharpCompilation.Create(
             name,

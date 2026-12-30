@@ -21,13 +21,20 @@ public enum AssemblyFormat
 }
 
 /// <summary>A version of a package on a source.</summary>
-public sealed record PackageVersionInfo(NuGetVersion Version, bool IsListed, string? Replacement = null);
+public sealed record PackageVersionInfo(
+    NuGetVersion Version,
+    bool IsListed,
+    string? Replacement = null);
 
 /// <summary>What the tool needs to know about the content of a package.</summary>
-public sealed record PackageContent(AssemblyFormat Format, bool HasAnalyzers = false);
+public sealed record PackageContent(
+    AssemblyFormat Format,
+    bool HasAnalyzers = false);
 
 /// <summary>A .NET assembly of a package, used to read the meaning of the old source code.</summary>
-public sealed record PackageAssembly(string Name, byte[] Image);
+public sealed record PackageAssembly(
+    string Name,
+    byte[] Image);
 
 /// <summary>
 /// Where packages come from.
@@ -39,14 +46,24 @@ public interface IPackageSource
 
     /// <returns>All versions, or null when the package doesn't exist.</returns>
     /// <exception cref="PackageSourceException">The source can't be reached.</exception>
-    Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(string id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<PackageVersionInfo>?> GetVersionsAsync(
+        string id,
+        CancellationToken cancellationToken = default);
 
     /// <exception cref="PackageSourceException">The source can't be reached.</exception>
-    Task<PackageContent> GetContentAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default);
+    Task<PackageContent> GetContentAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default);
 
     /// <returns>The assemblies under lib, or an empty list when the package can't be had.</returns>
-    Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(string id, NuGetVersion version, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<PackageAssembly>> GetAssembliesAsync(
+        string id,
+        NuGetVersion version,
+        CancellationToken cancellationToken = default);
 }
 
 /// <summary>A package source can't be reached.</summary>
-public sealed class PackageSourceException(string message, Exception? inner = null) : Exception(message, inner);
+public sealed class PackageSourceException(
+    string message,
+    Exception? inner = null) : Exception(message, inner);

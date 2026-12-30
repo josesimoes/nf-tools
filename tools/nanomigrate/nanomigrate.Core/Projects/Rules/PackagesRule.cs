@@ -74,22 +74,32 @@ public sealed class PackagesRule : IProjectRule
         }
     }
 
-    private static bool Is(string id, string other) => Paths.Comparer.Equals(id, other);
+    private static bool Is(
+        string id,
+        string other) => Paths.Comparer.Equals(id, other);
 
     private static bool HasResources(LegacyProject project) =>
         project.Items.Any(i => i.Type == "EmbeddedResource" && i.Include.EndsWith(".resx", StringComparison.OrdinalIgnoreCase));
 
-    private static bool IsDevelopment(string id, PackageDecision decision) =>
+    private static bool IsDevelopment(
+        string id,
+        PackageDecision decision) =>
         decision.HasAnalyzers && decision.Format == AssemblyFormat.None
         || id.StartsWith("Microsoft.SourceLink.", StringComparison.OrdinalIgnoreCase)
         || Is(id, "Microsoft.Build.Tasks.Git")
         || Is(id, "Nerdbank.GitVersioning")
         || id.EndsWith(".Analyzers", StringComparison.OrdinalIgnoreCase);
 
-    private static void Change(ProjectContext context, PackageEntry package, string after, string note) =>
+    private static void Change(
+        ProjectContext context,
+        PackageEntry package,
+        string after,
+        string note) =>
         context.Findings.AddPackage(new PackageChange(package.Id, package.Version, after, package.Version == after ? "" : note));
 
-    private static void Report(ProjectContext context, PackageDecision decision)
+    private static void Report(
+        ProjectContext context,
+        PackageDecision decision)
     {
         if (decision.Format == AssemblyFormat.Old)
         {
@@ -107,7 +117,9 @@ public sealed class PackagesRule : IProjectRule
         }
     }
 
-    private static async Task AddIfMissingAsync(ProjectContext context, string id)
+    private static async Task AddIfMissingAsync(
+        ProjectContext context,
+        string id)
     {
         if (context.New.PackageReferences.Any(r => Is((string)r.Attribute("Include")!, id))
             || context.Old.Packages.Any(p => Is(p.Id, id)))
@@ -129,7 +141,11 @@ public sealed class PackagesRule : IProjectRule
         });
     }
 
-    private static void Add(ProjectContext context, string id, string version, bool isDevelopment)
+    private static void Add(
+        ProjectContext context,
+        string id,
+        string version,
+        bool isDevelopment)
     {
         var reference = new XElement("PackageReference", new XAttribute("Include", id), new XAttribute("Version", version));
 
@@ -143,7 +159,10 @@ public sealed class PackagesRule : IProjectRule
     }
 
     /// <summary>A package that can't be had blocks the migration.</summary>
-    private static async Task Guard(ProjectContext context, string id, Func<Task> action)
+    private static async Task Guard(
+        ProjectContext context,
+        string id,
+        Func<Task> action)
     {
         try
         {

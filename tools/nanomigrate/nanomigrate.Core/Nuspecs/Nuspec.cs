@@ -10,7 +10,9 @@ namespace nanoFramework.Tools.NanoMigrate.Nuspecs;
 /// <summary>A file element of a nuspec.</summary>
 /// <param name="Source">The src attribute, with backslashes.</param>
 /// <param name="Target">The target attribute, with backslashes.</param>
-internal sealed record NuspecFile(string Source, string Target)
+internal sealed record NuspecFile(
+    string Source,
+    string Target)
 {
     /// <summary>Folder of the build output, relative to the nuspec. Null when the file isn't build output.</summary>
     public string? OutputOwner { get; init; }
@@ -198,7 +200,9 @@ internal sealed partial class Nuspec
         Files.Add(file);
     }
 
-    private void CheckTokens(string element, string value)
+    private void CheckTokens(
+        string element,
+        string value)
     {
         foreach (Match match in Token().Matches(value))
         {

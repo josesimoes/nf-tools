@@ -25,9 +25,14 @@ internal sealed class SourceStep
 
     private SourceStep(MigrationContext migration) => _migration = migration;
 
-    private sealed record Compiled(CSharpCompilation Compilation, IReadOnlyList<(string Path, SyntaxTree Tree)> Files, DeclaredNames Names);
+    private sealed record Compiled(
+        CSharpCompilation Compilation,
+        IReadOnlyList<(string Path, SyntaxTree Tree)> Files,
+        DeclaredNames Names);
 
-    public static async Task ApplyAsync(MigrationContext migration, IReadOnlyList<ProjectContext> projects)
+    public static async Task ApplyAsync(
+        MigrationContext migration,
+        IReadOnlyList<ProjectContext> projects)
     {
         var step = new SourceStep(migration);
         var compiled = new List<(ProjectContext Context, Compiled Code)>();
@@ -58,7 +63,11 @@ internal sealed class SourceStep
         }
     }
 
-    private void Rewrite(ProjectContext context, Compiled code, string path, SyntaxTree tree)
+    private void Rewrite(
+        ProjectContext context,
+        Compiled code,
+        string path,
+        SyntaxTree tree)
     {
         if (_migration.Changes.IsDeleted(path) || !Paths.IsInside(_migration.RootFolder, path))
         {
@@ -105,7 +114,9 @@ internal sealed class SourceStep
     }
 
     /// <summary>The code of a project as the old packages see it.</summary>
-    private Task<Compiled> CompileAsync(string path, HashSet<string> parents)
+    private Task<Compiled> CompileAsync(
+        string path,
+        HashSet<string> parents)
     {
         if (!_projects.TryGetValue(path, out Task<Compiled>? project))
         {
@@ -115,7 +126,9 @@ internal sealed class SourceStep
         return project;
     }
 
-    private async Task<Compiled> BuildAsync(string path, HashSet<string> parents)
+    private async Task<Compiled> BuildAsync(
+        string path,
+        HashSet<string> parents)
     {
         LegacyProject project = _migration.Load(path);
 

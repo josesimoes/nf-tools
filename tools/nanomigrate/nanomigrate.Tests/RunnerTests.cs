@@ -31,7 +31,9 @@ public class RunnerTests
         return folder;
     }
 
-    private Runner Runner(bool buildFails = false, IFileSystem? files = null) => new(_output, _error)
+    private Runner Runner(
+        bool buildFails = false,
+        IFileSystem? files = null) => new(_output, _error)
     {
         PackageSource = (_, _) => FakePackageSource.Standard(),
         Build = (plan, restoreOnly) =>
@@ -141,7 +143,9 @@ public class RunnerTests
     {
         private readonly DiskFileSystem _disk = new();
 
-        public void Write(string path, byte[] content)
+        public void Write(
+            string path,
+            byte[] content)
         {
             if (Path.GetFileName(path) == name)
             {

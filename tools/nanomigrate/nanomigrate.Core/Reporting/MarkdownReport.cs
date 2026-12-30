@@ -10,7 +10,11 @@ namespace nanoFramework.Tools.NanoMigrate.Reporting;
 /// </summary>
 public static class MarkdownReport
 {
-    public static string Write(MigrationReport report, string toolVersion, DateOnly date, string newLine = "\n")
+    public static string Write(
+        MigrationReport report,
+        string toolVersion,
+        DateOnly date,
+        string newLine = "\n")
     {
         var text = new StringBuilder();
 
@@ -60,7 +64,9 @@ public static class MarkdownReport
             : "Migrated and built.";
     }
 
-    private static void Counts(MigrationReport report, StringBuilder text)
+    private static void Counts(
+        MigrationReport report,
+        StringBuilder text)
     {
         string converted = report.IsBlocked ? $"{report.Projects.Count} found"
             : report.DryRun ? $"{report.Projects.Count} to convert"
@@ -86,10 +92,16 @@ public static class MarkdownReport
         text.AppendLine($"| Worth checking | {Codes(report, Severity.WorthChecking)} |");
     }
 
-    private static int Codes(MigrationReport report, Severity severity) =>
+    private static int Codes(
+        MigrationReport report,
+        Severity severity) =>
         report.Entries.Where(e => e.Severity == severity).Select(e => e.Code).Distinct().Count();
 
-    private static void Section(StringBuilder text, MigrationReport report, string title, Severity severity)
+    private static void Section(
+        StringBuilder text,
+        MigrationReport report,
+        string title,
+        Severity severity)
     {
         var groups = report.Entries
             .Where(e => e.Severity == severity)
@@ -130,7 +142,9 @@ public static class MarkdownReport
         }
     }
 
-    private static void Packages(MigrationReport report, StringBuilder text)
+    private static void Packages(
+        MigrationReport report,
+        StringBuilder text)
     {
         var changes = report.Packages
             .Where(p => p.IsChange)
@@ -171,7 +185,9 @@ public static class MarkdownReport
         }
     }
 
-    private static void Done(MigrationReport report, StringBuilder text)
+    private static void Done(
+        MigrationReport report,
+        StringBuilder text)
     {
         var source = report.Entries.Where(e => e.Severity == Severity.Done).ToList();
 
@@ -207,7 +223,9 @@ public static class MarkdownReport
         }
     }
 
-    private static void NextSteps(MigrationReport report, StringBuilder text)
+    private static void NextSteps(
+        MigrationReport report,
+        StringBuilder text)
     {
         var steps = new List<string>();
         string target = report.BuildTarget.Length > 0 ? $" {report.BuildTarget}" : "";

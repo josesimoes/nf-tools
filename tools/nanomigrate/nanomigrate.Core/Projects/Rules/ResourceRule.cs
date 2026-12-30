@@ -68,7 +68,10 @@ public sealed class ResourceRule : IProjectRule
         return Task.CompletedTask;
     }
 
-    private static void CheckDesigner(ProjectContext context, LegacyItem item, string resx)
+    private static void CheckDesigner(
+        ProjectContext context,
+        LegacyItem item,
+        string resx)
     {
         string name = item.Get("LastGenOutput") is { Length: > 0 } output ? output : Path.GetFileNameWithoutExtension(resx) + ".Designer.cs";
         string designer = Paths.Resolve(Path.GetDirectoryName(resx)!, name);
@@ -90,7 +93,10 @@ public sealed class ResourceRule : IProjectRule
     }
 
     /// <summary>The namespace that the SDK uses: the root namespace plus the folder.</summary>
-    internal static string ExpectedNamespace(LegacyProject project, string resx, string? link)
+    internal static string ExpectedNamespace(
+        LegacyProject project,
+        string resx,
+        string? link)
     {
         string relative = link ?? Paths.ForProject(project.Folder, resx);
         IEnumerable<string> folders = relative.Replace('\\', '/').Split('/').SkipLast(1)

@@ -21,7 +21,9 @@ public static class ExitCode
     public const int Failed = 4;
 
     /// <summary>The most serious one: 4, 3, 2, 1, 0.</summary>
-    public static int Worst(int a, int b) => Math.Max(a, b);
+    public static int Worst(
+        int a,
+        int b) => Math.Max(a, b);
 }
 
 public enum Verbosity
@@ -54,7 +56,9 @@ public sealed record Options
 /// <summary>
 /// Runs one migration: plan, write, build and report.
 /// </summary>
-public sealed class Runner(TextWriter output, TextWriter error)
+public sealed class Runner(
+    TextWriter output,
+    TextWriter error)
 {
     /// <summary>For tests: where packages come from.</summary>
     public Func<Options, string, IPackageSource>? PackageSource { get; init; }
@@ -132,7 +136,9 @@ public sealed class Runner(TextWriter output, TextWriter error)
             (source as IDisposable)?.Dispose();
         }
 
-        void List(string title, IReadOnlyList<string> files)
+        void List(
+            string title,
+            IReadOnlyList<string> files)
         {
             error.WriteLine($"{title}:{(files.Count == 0 ? " nothing" : "")}");
 
@@ -146,7 +152,9 @@ public sealed class Runner(TextWriter output, TextWriter error)
     private static string FormatCache() =>
         System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "nanomigrate", "formats.json");
 
-    private async Task<int> ApplyAsync(MigrationPlan plan, Options options)
+    private async Task<int> ApplyAsync(
+        MigrationPlan plan,
+        Options options)
     {
         if (plan.IsBlocked)
         {
@@ -202,7 +210,9 @@ public sealed class Runner(TextWriter output, TextWriter error)
         }
     }
 
-    private void WriteReports(List<(SolutionPlan Solution, bool Blocked)> reports, Options options)
+    private void WriteReports(
+        List<(SolutionPlan Solution, bool Blocked)> reports,
+        Options options)
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Now);
 
@@ -244,7 +254,11 @@ public sealed class Runner(TextWriter output, TextWriter error)
         }
     }
 
-    private void Print(MigrationReport report, string text, string? path, Options options)
+    private void Print(
+        MigrationReport report,
+        string text,
+        string? path,
+        Options options)
     {
         bool full = options.Verbosity == Verbosity.Detailed || (options.Verbosity == Verbosity.Normal && (options.DryRun || report.IsBlocked));
 
